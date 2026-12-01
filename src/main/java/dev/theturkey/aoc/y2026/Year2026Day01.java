@@ -20,6 +20,7 @@ public class Year2026Day01 extends AOCPuzzle
 	{
 		// Stream way
 		streamMethod(input);
+		resetPartNum();
 		// Regular way
 		regularMethod(input);
 	}
@@ -27,7 +28,7 @@ public class Year2026Day01 extends AOCPuzzle
 	public void streamMethod(List<String> input)
 	{
 		Map<String, Long> counts = input.stream().collect(Collectors.groupingBy(i -> i, Collectors.counting()));
-		lap("Sort Done");
+		lap("Count Done", false);
 		long part1 = counts.entrySet()
 				.stream()
 				.sorted((a, b) -> Math.toIntExact(b.getValue() - a.getValue()))
@@ -51,16 +52,16 @@ public class Year2026Day01 extends AOCPuzzle
 		for(String i : input)
 			counts.compute(i, (k, v) -> v == null ? 1 : v + 1);
 
-		lap("Sort Done");
+		lap("Count Done", false);
 		List<Map.Entry<String, Long>> top3 = new ArrayList<>(counts.entrySet());
-		top3.sort((a,b) -> Math.toIntExact(b.getValue() - a.getValue()));
+		top3.sort((a, b) -> Math.toIntExact(b.getValue() - a.getValue()));
 		long part1 = 1;
 		for(int i = 0; i < 3; i++)
 			part1 *= Integer.parseInt(top3.get(i).getKey());
 		lap(part1);
 
 		List<Map.Entry<String, Long>> bot3 = new ArrayList<>(counts.entrySet());
-		bot3.sort((a,b) -> Math.toIntExact(a.getValue() - b.getValue()));
+		bot3.sort((a, b) -> Math.toIntExact(a.getValue() - b.getValue()));
 		long part2 = 1;
 		for(int i = 0; i < 3; i++)
 			part2 *= Integer.parseInt(bot3.get(i).getKey());

@@ -60,10 +60,21 @@ public abstract class AOCPuzzle
 
 	public void lap(String answer)
 	{
+		lap(answer, true);
+	}
+
+	public void lap(String answer, boolean incPart)
+	{
 		long timeSpent = (System.nanoTime() - timerStart) / 1000;
-		System.out.println("Part " + part + ": " + (showAnswers ? answer : "[Redacted]") + ", Duration: " + timeToString(timeSpent));
+		System.out.println((incPart ? ("Part " + part + ": ") : "") + (showAnswers ? answer : "[Redacted]") + ", Duration: " + timeToString(timeSpent));
 		timerStart = System.nanoTime();
-		part++;
+		if(incPart)
+			part++;
+	}
+
+	public void resetPartNum()
+	{
+		part = 1;
 	}
 
 	public String timeToString(long timeSpent)
